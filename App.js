@@ -3,6 +3,7 @@ import {
   KeyboardAvoidingView, Platform, Pressable, SafeAreaView, ScrollView,
   StatusBar, StyleSheet, Text, TextInput, View,
 } from "react-native";
+import Rounds from "./Rounds";
 import {addPlayer, removePlayer, splitTeams} from "./teams";
 
 const example = [
@@ -144,6 +145,8 @@ export default function App() {
             </View>
           ))}
 
+          {!!teams.length && <Rounds teams={teams} />}
+
           {!!players.length && (
             <View style={s.card}>
               <Text style={s.heading}>Confirmados · {players.length}</Text>
@@ -163,7 +166,7 @@ export default function App() {
               ))}
             </View>
           )}
-          <Text style={s.lead}>Os nomes ficam nesta sessão. Alterar a lista limpa a escalação anterior.</Text>
+          <Text style={s.lead}>Os nomes ficam nesta sessão. Alterar os nomes ou o número de equipes limpa a escalação e os resultados.</Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
